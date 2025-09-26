@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝕋𝕣𝕚𝕡𝕙𝕠𝕟𝕚𝕖 𝕨𝕖𝕓𝕤𝕚𝕥𝕖</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="script.js"  defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo">TriBuy🛒</a>
+        <div class="nav-icons">
+            <div class="search-container">
+                <input type="text" placeholder="Search...">
+                <i class='bx bx-search' id="header-search-icon"></i>
+            </div>
+            <i class='bx bx-cog' id="settings-icon"></i>
+            <a href="#" id="cart-icon" class="cart-icon-container">
+                <i class='bx bx-cart'></i>
+                <span class="cart-badge">1</span>
+            </a>
+            <i class='bx bx-menu' id="menu-icon"></i>
+        </div>
+        <nav class="navbar">
+            <a href="#home" data-key="navHome">Home</a>
+            <a href="#categories" data-key="navCategories">Categories</a>
+            <a href="#products" data-key="navProducts">Products</a>
+            <a href="#testimonials" data-key="navTestimonials">Testimonials</a>
+            <a href="#about" data-key="navAbout">About</a>
+            <a href="#contact" data-key="navContact">Contact</a>
+        </nav>
+    </header>
+
+    <div id="settings-menu"
+        style="display:none; position:fixed; top:70px; right:20px; background:var(--bg-color); padding:1.5rem; border-radius:8px; box-shadow:0 5px 15px rgba(0,0,0,0.2); z-index:999; width:250px;">
+        <h4 data-key="settingsTitle">Settings</h4>
+        <div class="theme-switcher">
+            <h4 data-key="themeTitle">Theme</h4>
+            <div style="display: flex; gap: 10px;">
+                <div class="icon-btn" id="dark-mode-icon">
+                    <i class='bx bx-moon'></i>
+                    <span data-key="themeDark">Dark Mode</span>
+                </div>
+                <div class="icon-btn" id="light-mode-icon" style="display:none;">
+                    <i class='bx bx-sun'></i>
+                    <span data-key="themeLight">Light Mode</span>
+                </div>
+            </div>
+        </div>
+        <hr style="border-color: var(--container-bg-color); margin: 1rem 0;">
+        <div class="language-options">
+            <h4 data-key="languageTitle">Language</h4>
+            <div class="icon-btn" data-lang="en">
+                <i class='bx bxs-flag-alt'></i>
+                <span>English</span>
+            </div>
+            <div class="icon-btn" data-lang="fr">
+                <i class='bx bxs-flag-alt'></i>
+                <span>French</span>
+            </div>
+            <div class="icon-btn" data-lang="sw">
+                <i class='bx bxs-flag-alt'></i>
+                <span>Kiswahili</span>
+            </div>
+            <div class="icon-btn" data-lang="rw">
+                <i class='bx bxs-flag-alt'></i>
+                <span>Kinyarwanda</span>
+            </div>
+        </div>
+        <hr style="border-color: var(--container-bg-color); margin: 1rem 0;">
+        <div class="account-actions">
+           
+        </div>
+    </div>
+
+    <div id="cart-message" style="display: none;">
+        <i class='bx bx-x close-icon'></i>
+        <img src="images/admin.PNG" alt="New Item">
+        <p data-key="cartMessage">span>"You have a new item in your cart!"</p>
+    </div>
+
+    <div id="search-overlay" style="display: none;">
+        <i class='bx bx-x close-btn'></i>
+        <div class="search-results-grid" id="search-results-grid">
+        </div>
+    </div>
+
+    <div id="view-more-overlay" style="display: none;">
+        <i class='bx bx-x close-btn'></i>
+        <div class="view-more-grid" id="view-more-grid">
+        </div>
+    </div>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 id="hero-title" data-key="heroTitle"></h1>
+                <p data-key="heroSubtitle" class="fade-in-delay">Discover the best deals on the latest electronics,
+                    fashion, and more.</p>
+                <div class="hero-search-bar-container fade-in-delay">
+                    <input type="text" id="hero-search-input" data-key="searchPlaceholder"
+                        placeholder="Search for products...">
+                    <i class='bx bx-search-alt' id="hero-search-icon"></i>
+                </div>
+                <a href="#products" data-key="heroButton" class="cta-button fade-in-delay">Shop Now</a>
+            </div>
+        </section>
+
+        <section class="product-categories section" id="categories">
+            <h2 class="section-title" data-key="catTitle">Shop by Category</h2>
+            <div class="category-grid fade-up">
+                <div class="category-card" data-category="electronics">
+                    <i class="bx bx-desktop"></i>
+                    <h3 data-key="catElectronics">Electronic devices</h3>
+                </div>
+                <div class="category-card" data-category="fashion">
+                    <i class='bx bx-closet'></i>
+                    <h3 data-key="catFashion">Fashion</h3>
+                </div>
+                <div class="category-card" data-category="home">
+                    <i class='bx bx-home'></i>
+                    <h3 data-key="catHome">Home Goods</h3>
+                </div>
+                <div class="category-card" data-category="food">
+                    <i class="bx bxs-bowl-hot"></i>
+                    <h3 data-key="catFood">Kitchenware</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-showcase section" id="products">
+            <h2 class="section-title" data-key="prodTitle">New trending Products</h2>
+            <div class="product-grid">
+                <div class="product-card fade-up">
+                    <img src="images/phones1.jpg" alt="Smartphone" data-prod-id="prod-1">
+                    <h3 class="product-name" data-key="prodName1">Smartphone </h3>
+                    <p class="product-price">1,200,000Frw</p>
+                    <a href="https://wa.me/2507857611924" target="_blank" rel="noopener" data-key="prodButton"
+                        class="add-to-cart">Add to Cart</a>
+                </div>
+                <div class="product-card fade-up">
+                    <img src="images/wach3.jpg" alt="Smartwatch" data-prod-id="prod-2">
+                    <h3 class="product-name" data-key="prodName2">Smartwatch </h3>
+                    <p class="product-price">84,000Frw</p>
+                    <a href="https://wa.me/2507857611924" data-key="prodButton" class="add-to-cart">Add to Cart</a>
+                </div>
+                <div class="product-card fade-up">
+                    <img src="images/shoe1.jpg" alt="Running Shoes" data-prod-id="prod-3">
+                    <h3 class="product-name" data-key="prodName3">Pro Running Shoes</h3>
+                    <p class="product-price">40,000Frw</p>
+                    <a href="https://wa.me/2507857611924" data-key="prodButton" class="add-to-cart">Add to Cart</a>
+                </div>
+                <div class="product-card fade-up">
+                    <img src="images/bag3.jpg" alt="Designer Bag" data-prod-id="prod-4">
+                    <h3 class="product-name" data-key="prodName4">Classic hand Bags</h3>
+                    <p class="product-price">60,000Frw</p>
+                    <a href="https://wa.me/2507857611924" data-key="prodButton" class="add-to-cart">Add to Cart</a>
+                </div>
+                <div class="product-card fade-up">
+                    <img src="images/coffe1.jpg" alt="Coffee Maker" data-prod-id="prod-5">
+                    <h3 class="product-name" data-key="prodName5">Deluxe Coffee Maker</h3>
+                    <p class="product-price">250,000Frw</p>
+                    <a href="https://wa.me/2507857611924" data-key="prodButton" class="add-to-cart">Add to Cart</a>
+                </div>
+                <div class="product-card fade-up">
+                    <img src="images/car3.jpg" alt="BMW car" data-prod-id="prod-6">
+                    <h3 class="product-name" data-key="prodName6">Luxurry cars</h3>
+                    <p class="product-price">155,079,950Frw</p>
+                    <a href="https://wa.me/2507857611924" data-key="prodButton" class="add-to-cart">Add to Cart</a>
+                </div>
+                <div class="product-card fade-up">
+                    <img src="images/lap2.jpg" alt="Desktop" data-prod-id="prod-7">
+                    <h3 class="product-name" data-key="prodName7">Desktop</h3>
+                    <p class="product-price">550,000Frw</p>
+                    <a href="https://wa.me/2507857611924" data-key="prodButton" class="add-to-cart">Add to Cart</a>
+                </div>
+                <div class="product-card fade-up">
+                    <img src="images/sut22.jpg" alt="Women suit" data-prod-id="prod-8">
+                    <h3 class="product-name" data-key="prodName8">Women suit</h3>
+                    <p class="product-price">45,000Frw</p>
+                    <a href="https://wa.me/2507857611924" data-key="prodButton" class="add-to-cart">Add to Cart</a>
+                </div>
+            </div>
+            <div class="view-more-container">
+                <button class="view-more-btn" id="featured-view-more-btn">
+                    <i class='bx bx-plus-circle'></i> <span data-key="viewMoreBtn">View More</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="testimonials section" id="testimonials">
+            <h2 class="section-title" data-key="testTitle">What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-up">
+                    <div class="rating-stars">
+                        <i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i>
+                    </div>
+                    <p class="testimonial-text" data-key="testText1">"The products are high quality and the shipping was
+                        incredibly fast! A fantastic shopping experience."</p>
+                    <div class="customer-info">
+                        <img src="images/cust2.jpg" alt="Andra Keza">
+                        <h4 class="customer-name" data-key="testName1">- Andra Keza</h4>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-up">
+                    <div class="rating-stars">
+                        <i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i>
+                        <i class='bx bx-star'></i>
+                    </div>
+                    <p class="testimonial-text" data-key="testText2">"I love the variety of products. The customer
+                        service team was very helpful with my order."</p>
+                    <div class="customer-info">
+                        <img src="images/cust1.jpg" alt="Andra Keza">
+                        <h4 class="customer-name" data-key="testName2">- Big Sam</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="video-section section">
+            <h2 class="section-title" data-key="videoTitle">Why Shop with Us?</h2>
+            <div class="video-container fade-up">
+                <iframe src="images/trivideo.mp4" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="about-us section" id="about">
+            <h2 class="section-title" data-key="aboutTitle">About TriBuy</h2>
+            <div class="about-us-content fade-up">
+                <img src="images/tri1-removebg-preview.png" alt="TriBuy Office" class="about-image">
+                <div class="about-text-wrapper">
+                    <p class="about-text" data-key="aboutText">TriBuy is a modern e-commerce platform dedicated to
+                        providing a seamless shopping experience. Our mission is to connect customers with quality
+                        products from around the world at competitive prices. We believe in customer satisfaction and
+                        building trust through transparency and reliable service. Our team works tirelessly to source
+                        the best products and ensure a smooth delivery process, all while offering unparalleled support.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-form section" id="contact">
+            <h2 class="section-title" data-key="contactTitle">Get in Touch</h2>
+            <form action="https://formspree.io/f/mnngnbdw" method="POST" class="contact-form-container fade-up">
+                <input type="text" name="name" data-key="contactNamePlaceholder" placeholder="Your Name" required>
+                <input type="email" name="email" data-key="contactEmailPlaceholder" placeholder="Your Email" required>
+                <textarea name="message" rows="5" data-key="contactMessagePlaceholder" placeholder="Your Message"
+                    required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3 data-key="footerTitle">TriBuy🛒</h3>
+                <p data-key="footerSubtitle">Shop Smarter, Live Better.</p>
+                <div class="socials">
+                    <a href="https://www.facebook.com/utiti.tina"><i class='bx bxl-facebook'></i></a>
+                    <a href="https://www.twitter.com/@UTriphonie19451"><i class='bx bxl-twitter'></i></a>
+                    <a
+                        href="https://www.instagram.com/utiti2020gmail.com2?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i
+                            class='bx bxl-instagram'></i></a>
+                    <a href="#"><i class='bx bxl-youtube'></i></a>
+                    <a href="https://wa.me/250785761924" target="_blank" rel="noopener"><i
+                            class='bx bxl-whatsapp'></i></a>
+                </div>
+            </div>
+            <div class="footer-section links">
+                <h3 data-key="footerLinksTitle">Quick Links</h3>
+                <ul>
+                    <li><a href="#about" data-key="footerLink1">About Us</a></li>
+                    <li><a href="#" data-key="footerLink2">Privacy Policy</a></li>
+                    <li><a href="#" data-key="footerLink3">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3 data-key="footerContactTitle">Contact Us</h3>
+                <p><i class='bx bx-map'></i> Kigali-City, Rwanda</p>
+                <p><i class='bx bx-phone'></i> +250 785 761 924</p>
+                <p><i class='bx bx-envelope'></i> uwatriphonie1@gmail.com</p>
+            </div>
+            <div class="footer-section maps">
+                <h3 data-key="footerMapTitle">Our Location</h3>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.284714658392!2d144.96317781531638!3d-37.81410797975143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642b5889a74cf%3A0x6b47c0b89e67c9c0!2sFederation%20Square!5e0!3m2!1sen!2sau!4v1614745814144!5m2!1sen!2sau"
+                    width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 TriBuy🛒. powed by NEXØD
+        </div>
+    </footer>
+
+    <button id="back-to-top" title="Go to top">
+        <i class='bx bxs-up-arrow-circle'></i>
+    </button>
+
+    <div class="category-page" id="category-page">
+        <div class="category-content">
+            <i class='bx bx-x' id="close-icon"></i>
+            <h2 class="category-title" id="category-page-title"></h2>
+            <div class="category-list" id="category-item-list">
+            </div>
+            <div class="view-more-container">
+                <button class="view-more-btn" id="show-more-btn" style="display:none;">
+                    <i class='bx bx-plus-circle'></i> <span data-key="viewMoreBtn">View More</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
